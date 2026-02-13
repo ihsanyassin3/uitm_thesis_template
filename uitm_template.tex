@@ -1,0 +1,1856 @@
+%==============================================================================
+% UiTM THESIS TEMPLATE - RESEARCH-FOCUSED LaTeX Version
+% Based on: Mind Map Structure for Engineering/AI Research
+% Designed for: PhD/Master's theses in technical fields
+% Structure: Problem-driven research with experimental validation
+%==============================================================================
+
+\documentclass[12pt,a4paper,oneside]{report}
+
+%==============================================================================
+% REQUIRED PACKAGES
+%==============================================================================
+\usepackage[a4paper,top=2cm,bottom=2cm,left=2cm,right=2cm,headheight=15pt,headsep=1cm,footskip=1cm]{geometry}
+\usepackage{mathptmx}           % Times New Roman
+\usepackage{setspace}           % Line spacing
+\usepackage{graphicx}           % Graphics
+\usepackage{caption}            % Captions
+\usepackage{subcaption}         % Subfigures
+\usepackage{titlesec}           % Title formatting
+\usepackage{titletoc}           % TOC formatting
+\usepackage{fancyhdr}           % Headers/footers
+\usepackage{indentfirst}        % Indent first paragraph
+\usepackage{hyperref}           % Hyperlinks
+\usepackage{longtable}          % Long tables
+\usepackage{tabularx}           % Flexible width tables
+\usepackage{booktabs}           % Professional tables
+\usepackage{multirow}           % Multirow cells
+\usepackage{pifont}             % Special symbols (checkmarks)
+\usepackage{amsmath,amssymb}    % Math symbols
+\usepackage{acronym}            % Abbreviations
+\usepackage[nottoc,notlot,notlof]{tocbibind}  % Don't auto-add lists; we add manually in uppercase
+\usepackage{algorithm}          % Algorithms
+\usepackage{algorithmic}        % Algorithm formatting
+\usepackage{listings}           % Code listings
+\usepackage{xcolor}             % Colors
+\usepackage{enumitem}           % List customization
+
+%==============================================================================
+% DOCUMENT SETTINGS
+%==============================================================================
+\onehalfspacing                 % 1.5 line spacing
+\setlength{\parindent}{0.5in}   % Paragraph indentation
+\setlength{\parskip}{0pt}       % No paragraph skip
+
+%==============================================================================
+% HYPERREF SETUP
+%==============================================================================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    filecolor=black,
+    urlcolor=black,
+    pdftitle={UiTM Thesis - Research Template},
+    pdfauthor={Author Name}
+}
+
+%==============================================================================
+% CHAPTER/SECTION FORMATTING (UiTM Standard)
+%==============================================================================
+
+% Chapter: 14pt, Bold, ALL CAPS, Centered
+\titleformat{\chapter}[display]
+  {\normalfont\fontsize{14}{16}\bfseries\centering}
+  {\MakeUppercase{\chaptertitlename\ \thechapter}}
+  {0pt}
+  {\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{-20pt}{36pt}
+
+% Section: 12pt, Bold
+\titleformat{\section}
+  {\normalfont\fontsize{12}{14}\bfseries}
+  {\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+% Subsection: 12pt, Bold
+\titleformat{\subsection}
+  {\normalfont\fontsize{12}{14}\bfseries}
+  {\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+
+% Subsubsection: 12pt, Bold
+\titleformat{\subsubsection}
+  {\normalfont\fontsize{12}{14}\bfseries}
+  {\thesubsubsection}{1em}{}
+\titlespacing*{\subsubsection}{0pt}{12pt}{6pt}
+
+%==============================================================================
+% TABLE OF CONTENTS FORMATTING
+%==============================================================================
+
+% Format for chapter entries in TOC
+\titlecontents{chapter}
+  [0em]                                    % Left margin
+  {\addvspace{1em}\bfseries\MakeUppercase} % Above code
+  {}                                       % Numbered entry format
+  {}                                       % Numberless entry format
+  {\titlerule*[0.5pc]{.}\contentspage}    % Filler and page
+
+% Format for section entries in TOC  
+\titlecontents{section}
+  [1.5em]                                  % Left margin
+  {}                                       % Above code
+  {\contentslabel{1.5em}}                  % Numbered entry format
+  {}                                       % Numberless entry format
+  {\titlerule*[0.5pc]{.}\contentspage}    % Filler and page
+
+% Format for subsection entries in TOC
+\titlecontents{subsection}
+  [3.8em]                                  % Left margin
+  {}                                       % Above code
+  {\contentslabel{2.3em}}                  % Numbered entry format
+  {}                                       % Numberless entry format
+  {\titlerule*[0.5pc]{.}\contentspage}    % Filler and page
+
+%==============================================================================
+% CAPTION FORMATTING
+%==============================================================================
+\DeclareCaptionFormat{tableformat}{\textbf{#1#2}#3}
+\captionsetup[table]{format=tableformat,labelsep=none,justification=raggedright,singlelinecheck=false,font=normalsize}
+
+\DeclareCaptionFormat{figureformat}{\textbf{#1#2}#3}
+\captionsetup[figure]{format=figureformat,labelsep=none,justification=centering,singlelinecheck=false,font=normalsize}
+
+%==============================================================================
+% CODE LISTING STYLE (for algorithms/pseudocode)
+%==============================================================================
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{gray},
+    stringstyle=\color{red},
+    showstringspaces=false,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray}
+}
+
+%==============================================================================
+% PAGE HEADERS AND FOOTERS
+%==============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+
+\newcommand{\frontmatterpagestyle}{
+  \fancyhead{}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\newcommand{\mainmatterpagestyle}{
+  \fancyhead[R]{\thepage}
+  \fancyfoot{}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+%==============================================================================
+% CUSTOM COMMANDS FOR RESEARCH STRUCTURE
+%==============================================================================
+
+% Research Insight Box (for observations/inferences)
+\newcommand{\observation}[1]{%
+  \noindent\textbf{Observation:} #1
+}
+
+\newcommand{\inference}[1]{%
+  \noindent\textbf{Inference:} #1
+}
+
+\newcommand{\insight}[1]{%
+  \noindent\textbf{Insight:} #1
+}
+
+%==============================================================================
+% THESIS INFORMATION - EDIT THESE
+%==============================================================================
+\newcommand{\thesistitle}{[YOUR THESIS TITLE - FOCUS ON THE PROBLEM AND SOLUTION]}
+\newcommand{\authorname}{[YOUR NAME]}
+\newcommand{\studentid}{[STUDENT ID]}
+\newcommand{\degreetype}{[Doctor of Philosophy / Master of Science]}
+\newcommand{\programmename}{[PROGRAMME NAME - e.g., Electrical Engineering]}
+\newcommand{\facultyname}{[FACULTY NAME]}
+\newcommand{\submissionmonth}{[Month]}
+\newcommand{\submissionyear}{[Year]}
+
+%==============================================================================
+% BEGIN DOCUMENT
+%==============================================================================
+\begin{document}
+
+%==============================================================================
+% COVER AND TITLE PAGES (Standard UiTM Format)
+%==============================================================================
+\begin{titlepage}
+  \centering
+  % \includegraphics[width=3cm]{uitm_logo.png}
+  \vspace{0.5cm}
+  {\fontsize{18}{22}\bfseries\selectfont UNIVERSITI TEKNOLOGI MARA\par}
+  \vspace{2cm}
+  {\fontsize{18}{22}\bfseries\selectfont\MakeUppercase{\thesistitle}\par}
+  \vspace{4cm}
+  {\fontsize{12}{14}\bfseries\selectfont\MakeUppercase{\authorname}\par}
+  \vfill
+  {\fontsize{12}{14}\selectfont\submissionmonth\ \submissionyear\par}
+\end{titlepage}
+
+\begin{titlepage}
+  \centering
+  {\fontsize{18}{22}\bfseries\selectfont UNIVERSITI TEKNOLOGI MARA\par}
+  \vspace{2cm}
+  {\fontsize{18}{22}\bfseries\selectfont\MakeUppercase{\thesistitle}\par}
+  \vspace{3cm}
+  {\fontsize{12}{14}\selectfont\MakeUppercase{\authorname}\par}
+  \vspace{2cm}
+  {\fontsize{12}{14}\selectfont
+  \textbf{[Thesis/Dissertation]} submitted in \textbf{[partial/full]} fulfillment\\
+  of the requirements for the degree of\\
+  \textbf{\degreetype}\\
+  \textbf{(\programmename)}
+  \par}
+  \vspace{2cm}
+  {\fontsize{12}{14}\selectfont\facultyname\par}
+  \vfill
+  {\fontsize{12}{14}\selectfont\submissionmonth\ \submissionyear\par}
+\end{titlepage}
+
+%==============================================================================
+% FRONT MATTER
+%==============================================================================
+\frontmatter
+\pagenumbering{roman}
+\frontmatterpagestyle
+
+% Author's Declaration
+\chapter*{AUTHOR'S DECLARATION}
+\addcontentsline{toc}{chapter}{AUTHOR'S DECLARATION}
+\thispagestyle{plain}
+
+I declare that the work in this thesis was carried out in accordance with the regulations of Universiti Teknologi MARA. It is original and is the results of my own work, unless otherwise indicated or acknowledged as referenced work.
+
+\vspace{1cm}
+
+[Standard declaration text - fill in during final submission]
+
+\clearpage
+
+% Abstract
+\chapter*{ABSTRACT}
+\addcontentsline{toc}{chapter}{ABSTRACT}
+\thispagestyle{plain}
+
+% GUIDANCE: Write abstract LAST. It should cover:
+% 1. Problem statement (1-2 sentences)
+% 2. What you did (methodology - 2-3 sentences)
+% 3. Key findings (2-3 sentences)
+% 4. Significance/impact (1-2 sentences)
+% Keep within 250-350 words total.
+
+[Write your abstract here after completing the thesis]
+
+\vspace{1cm}
+\noindent\textbf{Keywords:} keyword1, keyword2, keyword3, keyword4, keyword5
+
+\clearpage
+
+% Acknowledgement
+\chapter*{ACKNOWLEDGEMENT}
+\addcontentsline{toc}{chapter}{ACKNOWLEDGEMENT}
+\thispagestyle{plain}
+
+[Acknowledge your supervisor, co-supervisors, funders, family, research participants, etc.]
+
+\clearpage
+
+% Table of Contents
+\tableofcontents
+\clearpage
+
+% List of Tables
+\listoftables
+\addcontentsline{toc}{chapter}{LIST OF TABLES}
+\clearpage
+
+% List of Figures
+\listoffigures
+\addcontentsline{toc}{chapter}{LIST OF FIGURES}
+\clearpage
+
+% List of Abbreviations
+\chapter*{LIST OF ABBREVIATIONS}
+\addcontentsline{toc}{chapter}{LIST OF ABBREVIATIONS}
+\thispagestyle{plain}
+
+\begin{acronym}[AAAAA]
+\acro{AI}{Artificial Intelligence}
+\acro{ML}{Machine Learning}
+\acro{DL}{Deep Learning}
+\acro{CNN}{Convolutional Neural Network}
+\acro{RNN}{Recurrent Neural Network}
+\acro{LSTM}{Long Short-Term Memory}
+\acro{GAN}{Generative Adversarial Network}
+\acro{GPU}{Graphics Processing Unit}
+\acro{CPU}{Central Processing Unit}
+\acro{API}{Application Programming Interface}
+\acro{IoT}{Internet of Things}
+\acro{MSE}{Mean Squared Error}
+\acro{RMSE}{Root Mean Squared Error}
+\acro{MAE}{Mean Absolute Error}
+% Add your specific abbreviations
+\end{acronym}
+
+\clearpage
+
+%==============================================================================
+% MAIN CONTENT
+%==============================================================================
+\mainmatter
+\pagenumbering{arabic}
+\mainmatterpagestyle
+
+%==============================================================================
+% CHAPTER 1: INTRODUCTION
+%==============================================================================
+% PURPOSE: Convince the reader that your research is necessary and valuable
+% STRUCTURE: Problem → Solution → Objectives → Novelty → Scope
+%==============================================================================
+
+\chapter{INTRODUCTION}
+
+%------------------------------------------------------------------------------
+% 1.1 OVERVIEW
+%------------------------------------------------------------------------------
+% GUIDANCE: Provide context for your research domain
+% - What is the broad field? (e.g., AI in power systems, IoT in agriculture)
+% - Why is this field important to society/industry/Malaysia?
+% - What are current trends in this field?
+% - 2-3 paragraphs, well-referenced with recent papers (2020-present)
+%------------------------------------------------------------------------------
+
+\section{Overview}
+
+[Introduce the broad research domain. Connect to global trends, Malaysia's national plans (e.g., MDEC initiatives, Industry 4.0), sustainability goals, etc.]
+
+Example structure:
+\begin{itemize}
+\item Paragraph 1: The big picture - why this field matters globally
+\item Paragraph 2: Specific context - why it matters to Malaysia/your industry
+\item Paragraph 3: Current state - what's happening now in this field
+\end{itemize}
+
+%------------------------------------------------------------------------------
+% 1.2 PROBLEM STATEMENT
+%------------------------------------------------------------------------------
+% GUIDANCE: Define 3 specific problems that exist in your domain
+% - Each problem gets 1 paragraph
+% - HEAVILY support with references (especially recent: 2020-2025)
+% - Prove the problem EXISTS and is SIGNIFICANT
+% - Make it RELEVANT - connect to themes like:
+%   * Sustainability
+%   * Global trends (Industry 4.0, AI adoption, etc.)
+%   * Malaysia national plans (NIMP 2030, MyDigital, etc.)
+%   * Economic impact
+%   * Social impact
+%   * Environmental impact
+%------------------------------------------------------------------------------
+
+\section{Problem Statement}
+
+% PROBLEM 1
+\subsection{Problem 1: [Descriptive Name of Problem 1]}
+
+[Describe the first problem. What is currently happening? Why is this a problem? Who is affected? What is the magnitude/scale? Support with statistics, citations, real-world examples.]
+
+Example: "Current flood prediction systems in Malaysia rely on physical sensors that require costly infrastructure \cite{recent2024}. During the 2021 floods, delayed warnings resulted in RM 6.1 billion in damages \cite{stats2023}. The absence of AI-based early warning systems that can leverage satellite imagery represents a critical gap..."
+
+% PROBLEM 2
+\subsection{Problem 2: [Descriptive Name of Problem 2]}
+
+[Describe the second problem. Follow same structure as Problem 1.]
+
+% PROBLEM 3
+\subsection{Problem 3: [Descriptive Name of Problem 3]}
+
+[Describe the third problem. Follow same structure as Problem 1.]
+
+%------------------------------------------------------------------------------
+% 1.3 PROPOSED SOLUTION
+%------------------------------------------------------------------------------
+% GUIDANCE: For each problem, propose a solution
+% - 1 paragraph per solution
+% - Be specific about WHAT you will do
+% - Don't explain HOW yet (that's in methodology)
+% - Show how your solution addresses the specific problem
+%------------------------------------------------------------------------------
+
+\section{Proposed Solution}
+
+% SOLUTION TO PROBLEM 1
+\subsection{Solution to Problem 1: [Name of Proposed Solution 1]}
+
+[Explain what you propose to do to solve Problem 1. Be specific. Example: "This research proposes a hybrid CNN-LSTM architecture that processes satellite imagery and temporal rainfall data to predict flood risk 48 hours in advance..."]
+
+% SOLUTION TO PROBLEM 2
+\subsection{Solution to Problem 2: [Name of Proposed Solution 2]}
+
+[Explain your proposed solution to Problem 2.]
+
+% SOLUTION TO PROBLEM 3
+\subsection{Solution to Problem 3: [Name of Proposed Solution 3]}
+
+[Explain your proposed solution to Problem 3.]
+
+%------------------------------------------------------------------------------
+% 1.4 OBJECTIVES
+%------------------------------------------------------------------------------
+% GUIDANCE: Transform each proposed solution into a neutral, measurable objective
+% - 1 sentence per objective
+% - Use the format: "To [VERB] on the [TARGET] in order to [ACHIEVE SOMETHING]"
+% - Make objectives NEUTRAL - they should be achievable regardless of which method wins
+%   GOOD: "To compare method A and method B for flood prediction"
+%   BAD: "To prove method A is better than method B"
+% - Objectives are NOT CONSTANT - they can evolve as you discover new things
+% - For academic research, objectives can change; for industrial, they're fixed
+%------------------------------------------------------------------------------
+
+\section{Research Objectives}
+
+The main objectives of this research are:
+
+\begin{enumerate}
+% OBJECTIVE 1 (from Solution 1)
+\item To \textbf{[develop/design/investigate/evaluate/compare]} the \textbf{[specific technique/method/system]} on the \textbf{[target dataset/problem domain]} in order to \textbf{[achieve specific measurable outcome]}.
+
+% Example:
+% "To develop a hybrid CNN-LSTM deep learning architecture on satellite imagery and rainfall data in order to improve flood prediction accuracy by at least 15\% compared to existing methods."
+
+% OBJECTIVE 2 (from Solution 2)
+\item To \textbf{[action verb]} the \textbf{[what]} on the \textbf{[where]} in order to \textbf{[why]}.
+
+% OBJECTIVE 3 (from Solution 3)
+\item To \textbf{[action verb]} the \textbf{[what]} on the \textbf{[where]} in order to \textbf{[why]}.
+
+\end{enumerate}
+
+%------------------------------------------------------------------------------
+% 1.5 NOVELTY CLAIM
+%------------------------------------------------------------------------------
+% GUIDANCE: For each objective, state what is NOVEL about your work
+% - 1 paragraph per novelty claim (can be brief, but substantial)
+% - Use the Novelty Framework to identify your contribution type
+% - Be honest - not every research needs "new discovery" level novelty
+% - Incremental contributions are valid if clearly stated
+%
+% NOVELTY SOURCES (choose what applies to your work):
+% 1. New Discoveries: Previously unknown findings/phenomena
+% 2. Innovative Methodologies: New research methods or techniques
+% 3. Alternative Theories: Different theoretical frameworks
+% 4. Contextual Applications: Existing methods in new contexts
+% 5. Synthesis of Knowledge: Combining insights from different fields
+% 6. Incremental Contributions: Small but significant advancements
+% 7. Unstudied Variables: Investigation of never-examined variables
+% 8. Research Gaps: Addressing unresolved problems
+% 9. Contradicting Existing Knowledge: Challenging established theories
+% 10. Ethical/Societal Relevance: Addressing contemporary issues
+%------------------------------------------------------------------------------
+
+\section{Novelty Claim}
+
+% NOVELTY FOR OBJECTIVE 1
+\subsection{Novelty of Objective 1}
+
+\textbf{Type:} [Select from novelty sources above - e.g., "Innovative Methodology"]
+
+\textbf{Claim:} [State clearly what is novel]
+
+Example: "This research is the first to combine satellite-based remote sensing with deep learning temporal models specifically for Malaysian river basins. While CNN-LSTM architectures exist for image-sequence prediction, their application to multi-spectral satellite data for flood prediction in tropical monsoon climates represents a novel contextual application \cite{relevant2024}."
+
+% NOVELTY FOR OBJECTIVE 2
+\subsection{Novelty of Objective 2}
+
+\textbf{Type:} [Novelty source type]
+
+\textbf{Claim:} [Your novelty statement]
+
+% NOVELTY FOR OBJECTIVE 3
+\subsection{Novelty of Objective 3}
+
+\textbf{Type:} [Novelty source type]
+
+\textbf{Claim:} [Your novelty statement]
+
+%------------------------------------------------------------------------------
+% 1.6 SCOPE OF STUDY
+%------------------------------------------------------------------------------
+% GUIDANCE: Define the boundaries of your research
+% This section answers:
+% - "Where do my findings NOT apply?"
+% - "What are the limitations of my research?"
+% - "What assumptions did I make?"
+%
+% PURPOSE: Protect yourself during viva
+% - Examiners rarely ask beyond the scope you define
+% - Be honest but strategic
+%
+% INCLUDE:
+% - Geographical scope (e.g., "Malaysia only", "Urban areas", "Specific states")
+% - Temporal scope (e.g., "2019-2024 data", "Dry season only")
+% - Technical scope (e.g., "CNN architectures only", "Supervised learning only")
+% - Data scope (e.g., "Publicly available datasets", "Satellite resolution ≥10m")
+% - Population scope (e.g., "Manufacturing SMEs", "Public universities")
+% - Methodological scope (e.g., "Simulation-based", "No hardware implementation")
+%------------------------------------------------------------------------------
+
+\section{Scope of Study}
+
+This research is bounded by the following scope:
+
+\begin{itemize}
+\item \textbf{Geographical Scope:} [e.g., "Limited to Peninsular Malaysia river basins with historical flood records"]
+
+\item \textbf{Temporal Scope:} [e.g., "Analysis covers 2010-2024 monsoon seasons (October-March)"]
+
+\item \textbf{Data Scope:} [e.g., "Uses Landsat-8 and Sentinel-2 satellite imagery with minimum 10m resolution"]
+
+\item \textbf{Methodological Scope:} [e.g., "Focuses on deep learning approaches; traditional machine learning methods used only for comparison"]
+
+\item \textbf{Technical Scope:} [e.g., "Simulation and testing conducted on GPU-accelerated systems; real-time deployment not implemented"]
+
+\item \textbf{Population/Domain Scope:} [e.g., "Applicable to flood-prone regions with available satellite coverage; not validated for urban flash floods"]
+
+\item \textbf{Assumptions:} [e.g., "Assumes satellite data availability; assumes ground truth flood records are accurate"]
+\end{itemize}
+
+\textbf{Note:} Findings may not generalize beyond the defined scope. For example, results from Malaysian tropical climate may not directly apply to temperate or arid regions.
+
+%------------------------------------------------------------------------------
+% 1.7 THESIS ORGANIZATION
+%------------------------------------------------------------------------------
+% GUIDANCE: Roadmap for the reader
+% - Brief 1-2 sentence summary of each chapter
+% - Standard template provided below, modify as needed
+%------------------------------------------------------------------------------
+
+\section{Thesis Organization}
+
+The remainder of this thesis is organized as follows:
+
+\textbf{Chapter 2} presents a comprehensive literature review, examining existing solutions to the identified problems, highlighting research gaps, and positioning this work within the current state of the art.
+
+\textbf{Chapter 3} provides the theoretical background necessary to understand the methodologies employed, including mathematical foundations and key algorithms.
+
+\textbf{Chapter 4} details the research methodology, including hardware specifications, dataset descriptions, experimental design, and implementation procedures for each objective.
+
+\textbf{Chapter 5} presents the results and discussion, analyzing experimental outcomes through observations, inferences, and insights, with connections to broader implications.
+
+\textbf{Chapter 6} concludes the thesis by summarizing key findings, discussing theoretical and practical contributions, acknowledging limitations, and proposing directions for future research.
+
+%==============================================================================
+% CHAPTER 2: LITERATURE REVIEW
+%==============================================================================
+% PURPOSE: Demonstrate that you understand the field and can identify gaps
+% STRUCTURE: Problem Definition → What Others Did → What's Missing → What You'll Do
+%==============================================================================
+
+\chapter{LITERATURE REVIEW}
+
+%------------------------------------------------------------------------------
+% 2.1 PROBLEM DEFINITION
+%------------------------------------------------------------------------------
+% GUIDANCE: Expand on the problems from Chapter 1
+% - Prove to the reader that the problems EXIST
+% - Prove they are SIGNIFICANT enough to be addressed
+% - Use recent references extensively
+% - Connect to broader themes (sustainability, Industry 4.0, national plans)
+%------------------------------------------------------------------------------
+
+\section{Problem Definition}
+
+\subsection{Problem 1: [Name]}
+
+[Deep dive into Problem 1. Provide evidence from literature that this problem exists. Show its magnitude, frequency, impact. Use statistics, case studies, expert opinions. Connect to real-world consequences.]
+
+Example structure:
+\begin{itemize}
+\item Historical context - when did this problem emerge?
+\item Current state - how bad is it now?
+\item Consequences - what happens if not solved?
+\item Relevance - why should we care? (economic/social/environmental impact)
+\end{itemize}
+
+\subsection{Problem 2: [Name]}
+
+[Follow same structure for Problem 2]
+
+\subsection{Problem 3: [Name]}
+
+[Follow same structure for Problem 3]
+
+%------------------------------------------------------------------------------
+% 2.2 WHAT HAVE OTHER PEOPLE DONE?
+%------------------------------------------------------------------------------
+% GUIDANCE: Survey existing solutions/approaches
+% - These are areas people are exploring related to your problems
+% - Your work should align with and follow current research trends
+% - We don't want to reinvent what others have done
+% - Group by approach/technique, not just chronologically
+% - For each approach, discuss: What it does, How it works, Strengths, Limitations
+% - Critical analysis required - don't just summarize papers
+%------------------------------------------------------------------------------
+
+\section{Related Work and Existing Solutions}
+
+% For each problem, discuss what approaches exist
+
+\subsection{Approaches to Problem 1}
+
+[Survey methods/solutions others have proposed for Problem 1]
+
+\textbf{Approach Category 1: [e.g., "Statistical Methods"]}
+
+[Discuss papers using this approach. Example:]
+"Traditional statistical methods for flood prediction include ARIMA models \cite{author2020} and regression-based approaches \cite{author2021}. While these methods provide interpretable results, they struggle with non-linear relationships inherent in climate data \cite{author2022}..."
+
+\textbf{Approach Category 2: [e.g., "Machine Learning Methods"]}
+
+[Discuss ML-based solutions]
+
+\textbf{Approach Category 3: [e.g., "Deep Learning Methods"]}
+
+[Discuss DL-based solutions]
+
+% Summary table comparing approaches
+\begin{table}[htbp]
+\centering
+\caption{Comparison of Existing Approaches for Problem 1}
+\label{tab:lit_problem1}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Method} & \textbf{Accuracy} & \textbf{Strengths} & \textbf{Limitations} & \textbf{Ref} \\
+\midrule
+ARIMA & 65-70\% & Interpretable & Linear only & \cite{ref1} \\
+Random Forest & 75-80\% & Handles non-linearity & Needs feature engineering & \cite{ref2} \\
+CNN & 80-85\% & Spatial patterns & No temporal & \cite{ref3} \\
+LSTM & 82-87\% & Temporal patterns & No spatial & \cite{ref4} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Approaches to Problem 2}
+
+[Follow same structure]
+
+\subsection{Approaches to Problem 3}
+
+[Follow same structure]
+
+%------------------------------------------------------------------------------
+% 2.3 WHAT HAVE OTHER PEOPLE NOT DONE?
+%------------------------------------------------------------------------------
+% GUIDANCE: Identify research gaps
+% - Convince the reader these gaps are worth investigating
+% - Be specific - vague gaps are not convincing
+% - Each gap should logically lead to one of your proposed solutions
+% - Types of gaps:
+%   * Methodological gap (no one tried method X for problem Y)
+%   * Contextual gap (method works in context A but not tested in context B)
+%   * Integration gap (no one combined technique A with technique B)
+%   * Scale gap (only tested on small datasets, not large-scale)
+%   * Practical gap (works in simulation, not in real-world)
+%------------------------------------------------------------------------------
+
+\section{Research Gaps}
+
+\subsection{Research Gap 1: [Related to Problem 1]}
+
+[Clearly state what has NOT been done and WHY it matters]
+
+Example: "While CNN and LSTM architectures have been independently applied to flood prediction, no research has combined both to simultaneously capture spatial patterns from satellite imagery and temporal dependencies from rainfall sequences in tropical monsoon climates. This integration is critical because..."
+
+\textbf{Why this gap matters:} [Explain the significance]
+
+\textbf{How this gap relates to your work:} [Connect to your Objective 1]
+
+\subsection{Research Gap 2: [Related to Problem 2]}
+
+[State the gap]
+
+\textbf{Why this gap matters:} [Significance]
+
+\textbf{Connection to your work:} [Link to your Objective 2]
+
+\subsection{Research Gap 3: [Related to Problem 3]}
+
+[State the gap]
+
+\textbf{Why this gap matters:} [Significance]
+
+\textbf{Connection to your work:} [Link to your Objective 3]
+
+%------------------------------------------------------------------------------
+% 2.4 WHAT ARE YOU DOING THAT IS DIFFERENT?
+%------------------------------------------------------------------------------
+% GUIDANCE: Position your proposed solutions relative to gaps
+% - This should LEAD TO your proposed solutions from Chapter 1
+% - Make explicit connection: Gap X → Proposed Solution Y
+% - Show how your approach fills the gap
+% - Explain why your approach is promising
+%------------------------------------------------------------------------------
+
+\section{Proposed Contributions}
+
+This research addresses the identified gaps through the following contributions:
+
+\subsection{Contribution 1: Addressing Research Gap 1}
+
+\textbf{Gap:} [Restate Gap 1 briefly]
+
+\textbf{Proposed Solution:} [Restate Solution 1 from Chapter 1]
+
+\textbf{How it addresses the gap:} [Explain the logical connection]
+
+Example: "By designing a hybrid CNN-LSTM architecture that processes both spatial (satellite imagery) and temporal (rainfall sequences) data simultaneously, this research fills the integration gap. The CNN layers extract spatial features from multi-spectral images while LSTM layers model temporal dependencies, providing a comprehensive approach not present in current literature..."
+
+\textbf{Expected advantage:} [Why this should work better]
+
+\subsection{Contribution 2: Addressing Research Gap 2}
+
+[Follow same structure]
+
+\subsection{Contribution 3: Addressing Research Gap 3}
+
+[Follow same structure]
+
+%------------------------------------------------------------------------------
+% 2.5 PROVE METHODOLOGIES ARE RECENT
+%------------------------------------------------------------------------------
+% GUIDANCE: Demonstrate you're using state-of-the-art techniques
+% - Show that your chosen methods are current/relevant
+% - Cite recent papers (2020-2025) using these methods
+% - Show trends in the field supporting your approach
+% - Can include graphs showing publication trends
+%------------------------------------------------------------------------------
+
+\section{Currency and Relevance of Proposed Methodologies}
+
+[Demonstrate that your chosen techniques are modern and actively researched]
+
+Example: "The use of hybrid deep learning architectures for time-series prediction has seen significant growth in recent years \cite{trend2024}. Figure~\ref{fig:trends} shows the exponential increase in publications combining CNN and LSTM for spatiotemporal prediction tasks..."
+
+% Optional: Include a figure showing publication trends
+\begin{figure}[htbp]
+\centering
+% \includegraphics[width=0.7\textwidth]{lit_trends.png}
+\fbox{\parbox{0.7\textwidth}{\centering [PUBLICATION TREND GRAPH]\\
+Show increasing adoption of your chosen methodology}}
+\caption{Trends in hybrid deep learning architectures for prediction tasks (2018-2024)}
+\label{fig:trends}
+\end{figure}
+
+\section{Chapter Summary}
+
+[Summarize key points from literature review in 2-3 paragraphs:]
+\begin{itemize}
+\item What problems exist (summary of 2.1)
+\item What has been done (summary of 2.2)
+\item What gaps remain (summary of 2.3)
+\item How your work fills those gaps (summary of 2.4)
+\end{itemize}
+
+%==============================================================================
+% CHAPTER 3: THEORETICAL BACKGROUND
+%==============================================================================
+% PURPOSE: Provide mathematical and theoretical foundations
+% AUDIENCE: Educated reader in your field, but may not know specific techniques
+% CONTENT: The theory/math the reader NEEDS to understand your methodology
+%==============================================================================
+
+\chapter{THEORETICAL BACKGROUND}
+
+% GUIDANCE: This chapter answers "What mathematical and theoretical foundations
+% does the reader need to know to understand my thesis?"
+%
+% STRUCTURE:
+% - Start with fundamentals, build to specific
+% - Include equations, algorithms, mathematical derivations
+% - Explain the INTUITION, not just formulas
+% - Use examples where helpful
+% - Cite original papers for each technique
+%
+% WHAT TO INCLUDE:
+% - Core algorithms you'll use (e.g., backpropagation, Adam optimizer)
+% - Mathematical frameworks (e.g., information theory, optimization theory)
+% - Statistical methods (e.g., significance testing, validation techniques)
+% - Domain-specific theory (e.g., satellite remote sensing principles)
+%
+% WHAT NOT TO INCLUDE:
+% - Very basic concepts (e.g., "what is a neural network")
+% - Your own contributions (those go in Chapter 4-5)
+% - Implementation details (those go in Chapter 4)
+
+\section{Introduction}
+
+This chapter presents the theoretical and mathematical foundations underlying the methodologies employed in this research. Section~\ref{sec:theory1} discusses..., Section~\ref{sec:theory2} presents..., and Section~\ref{sec:theory3} describes...
+
+% Example sections (adapt to your research):
+
+\section{Deep Learning Fundamentals}
+\label{sec:theory1}
+
+\subsection{Artificial Neural Networks}
+
+[Explain ANN basics, architecture, activation functions]
+
+\begin{equation}
+y = f\left(\sum_{i=1}^{n} w_i x_i + b\right)
+\label{eq:neuron}
+\end{equation}
+
+where $x_i$ represents input features, $w_i$ are weights, $b$ is bias, and $f(\cdot)$ is the activation function.
+
+\subsection{Backpropagation Algorithm}
+
+[Explain how neural networks learn]
+
+\section{Convolutional Neural Networks (CNN)}
+\label{sec:theory2}
+
+\subsection{Convolution Operation}
+
+[Mathematical definition of convolution]
+
+\begin{equation}
+(f * g)(t) = \int_{-\infty}^{\infty} f(\tau) g(t - \tau) d\tau
+\label{eq:convolution}
+\end{equation}
+
+\subsection{Pooling Operations}
+
+[Explain max pooling, average pooling]
+
+\section{Recurrent Neural Networks (RNN) and LSTM}
+
+\subsection{RNN Architecture}
+
+[Explain temporal dependencies]
+
+\subsection{Long Short-Term Memory (LSTM)}
+
+[Detailed explanation of LSTM gates]
+
+\begin{align}
+f_t &= \sigma(W_f \cdot [h_{t-1}, x_t] + b_f) \label{eq:lstm_forget} \\
+i_t &= \sigma(W_i \cdot [h_{t-1}, x_t] + b_i) \label{eq:lstm_input} \\
+\tilde{C}_t &= \tanh(W_C \cdot [h_{t-1}, x_t] + b_C) \label{eq:lstm_candidate} \\
+C_t &= f_t * C_{t-1} + i_t * \tilde{C}_t \label{eq:lstm_cell} \\
+o_t &= \sigma(W_o \cdot [h_{t-1}, x_t] + b_o) \label{eq:lstm_output} \\
+h_t &= o_t * \tanh(C_t) \label{eq:lstm_hidden}
+\end{align}
+
+% Continue with other theoretical foundations specific to your work...
+
+\section{Evaluation Metrics}
+
+\subsection{Classification Metrics}
+
+[For classification tasks]
+
+\begin{align}
+\text{Accuracy} &= \frac{TP + TN}{TP + TN + FP + FN} \\
+\text{Precision} &= \frac{TP}{TP + FP} \\
+\text{Recall} &= \frac{TP}{TP + FN} \\
+\text{F1-Score} &= 2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}
+\end{align}
+
+\subsection{Regression Metrics}
+
+[For regression/prediction tasks]
+
+\begin{align}
+\text{MSE} &= \frac{1}{n}\sum_{i=1}^{n}(y_i - \hat{y}_i)^2 \\
+\text{RMSE} &= \sqrt{\text{MSE}} \\
+\text{MAE} &= \frac{1}{n}\sum_{i=1}^{n}|y_i - \hat{y}_i|
+\end{align}
+
+\section{Chapter Summary}
+
+[Briefly summarize the key theoretical concepts covered]
+
+%==============================================================================
+% CHAPTER 4: RESEARCH METHODOLOGY
+%==============================================================================
+% PURPOSE: Explain HOW the experiments were done
+% READER SHOULD BE ABLE TO: Reproduce your work
+%==============================================================================
+
+\chapter{RESEARCH METHODOLOGY}
+
+% GUIDANCE: This chapter answers "How have the experiments been done?"
+% - Be detailed enough for reproduction
+% - Include all specifications (hardware, software, parameters)
+% - Explain rationale for choices made
+% - Structure around your objectives/experiments
+% - Use flowcharts/diagrams extensively
+
+\section{Introduction}
+
+This chapter describes the methodology employed to achieve the research objectives stated in Chapter~\ref{chapter:introduction}. Section~\ref{sec:hardware} details the hardware and software specifications, Section~\ref{sec:datasets} describes the datasets used, and Sections~\ref{sec:obj1}--\ref{sec:obj3} present the experimental procedures for each research objective.
+
+%------------------------------------------------------------------------------
+% 4.1 HARDWARE AND SOFTWARE SPECIFICATIONS
+%------------------------------------------------------------------------------
+\section{Hardware and Software Specifications}
+\label{sec:hardware}
+
+% GUIDANCE: List all computational resources used
+% - Hardware specs (CPU, GPU, RAM, storage)
+% - Software versions (Python, TensorFlow, CUDA, etc.)
+% - Development environment
+% - Why these choices were made
+
+\subsection{Hardware Configuration}
+
+All experiments were conducted on the following hardware:
+
+\begin{itemize}
+\item \textbf{Processor:} [e.g., Intel Core i9-12900K, 16 cores, 3.2 GHz]
+\item \textbf{Graphics Card:} [e.g., NVIDIA RTX 3090, 24GB GDDR6X]
+\item \textbf{RAM:} [e.g., 64 GB DDR4, 3200 MHz]
+\item \textbf{Storage:} [e.g., 2TB NVMe SSD for data, 1TB SSD for OS]
+\item \textbf{Operating System:} [e.g., Ubuntu 22.04 LTS]
+\end{itemize}
+
+\textbf{Rationale:} [Explain why this hardware - e.g., "GPU memory requirement for large models", "Multi-core CPU for parallel data preprocessing"]
+
+\subsection{Software Environment}
+
+\begin{itemize}
+\item \textbf{Programming Language:} Python 3.10.6
+\item \textbf{Deep Learning Framework:} TensorFlow 2.12.0 with Keras API
+\item \textbf{CUDA Version:} 11.8
+\item \textbf{cuDNN Version:} 8.6
+\item \textbf{Additional Libraries:}
+  \begin{itemize}
+  \item NumPy 1.24.2 (numerical computations)
+  \item Pandas 1.5.3 (data manipulation)
+  \item Scikit-learn 1.2.2 (preprocessing, metrics)
+  \item Matplotlib 3.7.1 (visualization)
+  \item OpenCV 4.7.0 (image processing)
+  \item GDAL 3.6.2 (geospatial data)
+  \end{itemize}
+\end{itemize}
+
+%------------------------------------------------------------------------------
+% 4.2 DATASET DESCRIPTION
+%------------------------------------------------------------------------------
+\section{Dataset Description}
+\label{sec:datasets}
+
+% GUIDANCE: Provide complete dataset details
+% - Source of data (where it came from)
+% - Size of dataset (number of samples, file size)
+% - Format of data
+% - Preprocessing steps applied
+% - Train/validation/test splits
+% - Any data augmentation
+% - Data limitations/biases
+
+\subsection{Dataset 1: [Name - e.g., "Satellite Imagery Dataset"]}
+
+\textbf{Source:} [e.g., "Landsat-8 via USGS Earth Explorer portal"]
+
+\textbf{Coverage:} [e.g., "Peninsular Malaysia river basins, 2015-2023"]
+
+\textbf{Specifications:}
+\begin{itemize}
+\item \textbf{Temporal Resolution:} 16-day revisit cycle
+\item \textbf{Spatial Resolution:} 30m per pixel
+\item \textbf{Spectral Bands:} 11 bands (B1-B11)
+\item \textbf{Total Images:} 2,847 scenes
+\item \textbf{Format:} GeoTIFF
+\item \textbf{File Size:} ~450 GB total
+\end{itemize}
+
+\textbf{Preprocessing Steps:}
+\begin{enumerate}
+\item Radiometric calibration to surface reflectance
+\item Cloud masking using QA band
+\item Atmospheric correction using DOS method
+\item Image cropping to region of interest
+\item Normalization to [0, 1] range
+\item Resampling to 128×128 patches
+\end{enumerate}
+
+\subsection{Dataset 2: [Name - e.g., "Rainfall Time Series"]}
+
+[Follow same detailed structure]
+
+\subsection{Data Splitting Strategy}
+
+\begin{table}[htbp]
+\centering
+\caption{Dataset Split Configuration}
+\label{tab:data_split}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Dataset} & \textbf{Training} & \textbf{Validation} & \textbf{Testing} \\
+\midrule
+Satellite Images & 70\% (1,993) & 15\% (427) & 15\% (427) \\
+Rainfall Series & 70\% & 15\% & 15\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Rationale:} [Explain split choice - e.g., "70-15-15 split ensures sufficient training data while maintaining independent validation and test sets. Temporal ordering preserved to prevent data leakage."]
+
+%------------------------------------------------------------------------------
+% 4.3 METHODOLOGY FOR OBJECTIVE 1
+%------------------------------------------------------------------------------
+\section{Methodology for Objective 1: [Restate Objective 1]}
+\label{sec:obj1}
+
+% GUIDANCE: For each objective, describe the experimental approach
+% - Overall workflow/pipeline
+% - Multiple experiments may address one objective
+% - Each experiment has: Input → Process → Output
+% - Include flowcharts, architecture diagrams
+% - Specify all hyperparameters, configurations
+% - Explain design choices
+
+\subsection{Overview}
+
+[Provide high-level description of the approach to achieve this objective]
+
+\subsection{Experimental Workflow}
+
+[Include a flowchart showing the overall process]
+
+\begin{figure}[htbp]
+\centering
+% \includegraphics[width=0.9\textwidth]{methodology_obj1.png}
+\fbox{\parbox{0.9\textwidth}{\centering [METHODOLOGY FLOWCHART]\\
+Show: Data Input → Preprocessing → Model → Training → Evaluation}}
+\caption{Methodology workflow for Objective 1}
+\label{fig:method_obj1}
+\end{figure}
+
+\subsection{Experiment 1.1: [Descriptive Name]}
+
+\textbf{Purpose:} [What this experiment aims to achieve]
+
+\textbf{Input:} [Describe input data/parameters]
+
+\textbf{Process:}
+
+\textit{Step 1: Data Preparation}
+\begin{itemize}
+\item Load satellite imagery and rainfall data
+\item Apply preprocessing pipeline (Section~\ref{sec:datasets})
+\item Create spatiotemporal sequences: 10 timesteps (t-9 to t) → predict (t+1)
+\end{itemize}
+
+\textit{Step 2: Model Architecture}
+
+[Describe your model architecture in detail]
+
+\begin{figure}[htbp]
+\centering
+% \includegraphics[width=0.8\textwidth]{architecture.png}
+\fbox{\parbox{0.8\textwidth}{\centering [MODEL ARCHITECTURE DIAGRAM]\\
+Show layers, connections, dimensions}}
+\caption{Proposed hybrid CNN-LSTM architecture}
+\label{fig:architecture}
+\end{figure}
+
+The proposed architecture consists of:
+
+\begin{enumerate}
+\item \textbf{CNN Branch (Spatial Feature Extraction):}
+   \begin{itemize}
+   \item Conv2D layer 1: 64 filters, 3×3 kernel, ReLU activation
+   \item MaxPooling2D: 2×2 pool size
+   \item Conv2D layer 2: 128 filters, 3×3 kernel, ReLU activation
+   \item MaxPooling2D: 2×2 pool size
+   \item Flatten layer
+   \end{itemize}
+
+\item \textbf{LSTM Branch (Temporal Modeling):}
+   \begin{itemize}
+   \item LSTM layer 1: 128 units, return sequences
+   \item Dropout: 0.2
+   \item LSTM layer 2: 64 units
+   \item Dropout: 0.2
+   \end{itemize}
+
+\item \textbf{Fusion and Output:}
+   \begin{itemize}
+   \item Concatenate CNN and LSTM outputs
+   \item Dense layer: 64 units, ReLU activation
+   \item Output layer: 1 unit, sigmoid activation (binary classification)
+   \end{itemize}
+\end{enumerate}
+
+\textit{Step 3: Training Configuration}
+
+\begin{table}[htbp]
+\centering
+\caption{Hyperparameters for Experiment 1.1}
+\label{tab:hyper_exp1_1}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Optimizer & Adam \\
+Learning Rate & 0.001 \\
+Learning Rate Decay & 0.95 per 10 epochs \\
+Batch Size & 32 \\
+Epochs & 100 \\
+Early Stopping Patience & 15 epochs \\
+Loss Function & Binary Crossentropy \\
+Metrics & Accuracy, Precision, Recall, F1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Rationale:} [Explain why you chose these hyperparameters]
+
+Example: "Adam optimizer chosen for its adaptive learning rate capability \cite{kingma2014adam}. Batch size of 32 balances GPU memory constraints with gradient stability. Early stopping prevents overfitting while ensuring convergence..."
+
+\textit{Step 4: Evaluation}
+
+Model performance evaluated using:
+\begin{itemize}
+\item K-fold cross-validation (k=5) on training set
+\item Hold-out test set for final performance measurement
+\item Metrics: Accuracy, Precision, Recall, F1-score, ROC-AUC
+\end{itemize}
+
+\textbf{Output:} [What you expect to get]
+\begin{itemize}
+\item Trained model weights
+\item Performance metrics on validation and test sets
+\item Confusion matrix
+\item ROC curve
+\end{itemize}
+
+\subsection{Experiment 1.2: [Baseline Comparison]}
+
+\textbf{Purpose:} [e.g., "Compare proposed hybrid model against baseline methods"]
+
+\textbf{Baseline Models:}
+\begin{enumerate}
+\item CNN-only: Same CNN architecture without LSTM
+\item LSTM-only: LSTM on flattened image sequences without CNN
+\item Random Forest: Traditional ML baseline
+\item Support Vector Machine: Traditional ML baseline
+\end{enumerate}
+
+[Provide configuration details for each baseline]
+
+\textbf{Evaluation Protocol:}
+\begin{itemize}
+\item All models trained on identical train/val/test splits
+\item Same evaluation metrics applied
+\item Statistical significance testing (paired t-test, α=0.05)
+\end{itemize}
+
+\subsection{Experiment 1.3: [Ablation Study/Sensitivity Analysis]}
+
+[If applicable - studying effect of different components or parameters]
+
+%------------------------------------------------------------------------------
+% 4.4 METHODOLOGY FOR OBJECTIVE 2
+%------------------------------------------------------------------------------
+\section{Methodology for Objective 2: [Restate Objective 2]}
+\label{sec:obj2}
+
+[Follow same detailed structure as Section~\ref{sec:obj1}]
+
+% Include:
+% - Overview
+% - Experimental workflow diagram
+% - Each experiment with Input → Process → Output
+% - All hyperparameters and configurations
+% - Evaluation metrics and protocols
+
+%------------------------------------------------------------------------------
+% 4.5 METHODOLOGY FOR OBJECTIVE 3
+%------------------------------------------------------------------------------
+\section{Methodology for Objective 3: [Restate Objective 3]}
+\label{sec:obj3}
+
+[Follow same detailed structure]
+
+%------------------------------------------------------------------------------
+% 4.6 VALIDATION STRATEGY
+%------------------------------------------------------------------------------
+\section{Validation and Reliability}
+
+\subsection{Cross-Validation Strategy}
+
+[Explain how you ensure results are reliable]
+
+\subsection{Statistical Significance Testing}
+
+[Describe statistical tests used to validate findings]
+
+\subsection{Reproducibility Measures}
+
+[How to ensure experiments can be reproduced]
+\begin{itemize}
+\item Random seed fixed: numpy.random.seed(42), tf.random.set\_seed(42)
+\item All code available at: [GitHub repository]
+\item Dataset access: [DOI or URL]
+\item Pretrained model weights: [URL]
+\end{itemize}
+
+\section{Chapter Summary}
+
+[Summarize the methodology in 2-3 paragraphs]
+
+%==============================================================================
+% CHAPTER 5: RESULTS AND DISCUSSION
+%==============================================================================
+% PURPOSE: Present findings and interpret their meaning
+% STRUCTURE: Observation → Inference → Insight (repeated for each experiment)
+%==============================================================================
+
+\chapter{RESULTS AND DISCUSSION}
+
+% GUIDANCE: This chapter answers "What are the key findings of my work?"
+%
+% CRITICAL STRUCTURE (from mind map):
+% For each experiment:
+%   1. OBSERVATION: What did you see in the data/results? (factual)
+%   2. INFERENCE: What does this observation suggest? (interpretation)
+%   3. INSIGHT: What broader understanding does this provide? (implications)
+%
+% IMPORTANT:
+% - Observations/inferences/insights from multiple experiments can combine
+%   to create broader insights
+% - Connect findings to literature, theory, and real-world context
+% - Link to Malaysian context, policy (MQF, EAC, OBE) where relevant
+% - Don't just report numbers - explain what they MEAN
+
+\section{Introduction}
+
+This chapter presents and discusses the results obtained from the experiments described in Chapter~\ref{chapter:methodology}. Results are organized by objective, with each section presenting observations, inferences, and insights derived from the experimental findings.
+
+%------------------------------------------------------------------------------
+% 5.1 RESULTS FOR OBJECTIVE 1
+%------------------------------------------------------------------------------
+\section{Results for Objective 1: [Restate Objective]}
+
+\subsection{Experiment 1.1: [Name]}
+
+\subsubsection{Experimental Results}
+
+[Present your results - tables, figures, charts]
+
+\begin{table}[htbp]
+\centering
+\caption{Performance Comparison of Proposed and Baseline Models}
+\label{tab:results_obj1_exp1}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Model} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} \\
+\midrule
+Proposed (CNN-LSTM) & \textbf{0.923} & \textbf{0.915} & \textbf{0.931} & \textbf{0.923} \\
+CNN-only & 0.857 & 0.849 & 0.865 & 0.857 \\
+LSTM-only & 0.841 & 0.834 & 0.848 & 0.841 \\
+Random Forest & 0.782 & 0.776 & 0.789 & 0.782 \\
+SVM & 0.768 & 0.761 & 0.775 & 0.768 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+% \includegraphics[width=0.8\textwidth]{training_curves.png}
+\fbox{\parbox{0.8\textwidth}{\centering [TRAINING CURVES]\\
+Show loss and accuracy over epochs for train/val sets}}
+\caption{Training and validation curves for the proposed model}
+\label{fig:training_curves}
+\end{figure}
+
+%--- OBSERVATION ---
+\subsubsection{Observation}
+
+\observation{
+The proposed hybrid CNN-LSTM architecture achieved an accuracy of 92.3\%, outperforming all baseline methods. Specifically, the model demonstrated 6.6\% improvement over CNN-only (85.7\%) and 8.2\% improvement over LSTM-only (84.1\%) approaches. Traditional machine learning methods (Random Forest: 78.2\%, SVM: 76.8\%) showed significantly lower performance. 
+
+The confusion matrix (Figure~\ref{fig:confusion}) reveals that the model correctly predicted 412 out of 427 test samples, with only 15 misclassifications (8 false positives, 7 false negatives).
+
+Training convergence occurred at epoch 67, with early stopping preventing overfitting. The validation loss stabilized at 0.18, indicating good generalization capability.
+}
+
+%--- INFERENCE ---
+\subsubsection{Inference}
+
+\inference{
+The superior performance of the hybrid CNN-LSTM model compared to single-architecture baselines suggests that \textbf{simultaneous modeling of spatial and temporal features is crucial for accurate flood prediction}. 
+
+The 6.6\% improvement over CNN-only indicates that temporal dependencies in rainfall patterns contribute significantly to prediction accuracy - spatial information alone is insufficient. Conversely, the 8.2\% improvement over LSTM-only demonstrates that spatial patterns from satellite imagery provide critical contextual information that temporal models cannot capture when processing flattened image sequences.
+
+The substantial gap (14.1\%) between the proposed deep learning approach and traditional machine learning methods (Random Forest) implies that the non-linear, hierarchical feature learning capability of deep neural networks is essential for this complex prediction task. Hand-crafted features used by Random Forest and SVM appear inadequate for capturing the intricate spatiotemporal relationships.
+
+The stabilization of validation loss at epoch 67 with minimal overfitting indicates that the model has learned generalizable patterns rather than memorizing training data. The regularization techniques (dropout, early stopping) were effective in preventing overfitting.
+}
+
+%--- INSIGHT ---
+\subsubsection{Insight}
+
+\insight{
+\textbf{Theoretical Insight:} These findings validate the hypothesis that flood prediction benefits from multi-modal learning that preserves both spatial structure (via CNN) and temporal dependencies (via LSTM). This aligns with recent research in spatiotemporal prediction \cite{recent2024} and extends it to the specific context of tropical monsoon flood forecasting.
+
+\textbf{Practical Insight:} The 92.3\% accuracy achieved demonstrates that satellite-based AI flood prediction is operationally viable for deployment in Malaysian disaster management systems. This performance level could enable 48-hour advance warnings with sufficient reliability to trigger evacuation protocols, potentially reducing flood-related casualties and economic losses (RM 6.1B annually \cite{stats2023}).
+
+\textbf{Methodological Insight:} The architecture successfully addresses the research gap identified in Chapter~\ref{chapter:litreview} regarding integration of spatial and temporal models. The feature fusion approach (concatenating CNN and LSTM outputs before final classification) proves more effective than sequential processing.
+
+\textbf{Contextual Insight (Malaysian Relevance):} The model's success with Malaysian river basin data suggests that tropical monsoon climate characteristics (intense rainfall variability, rapid flooding onset) can be effectively captured by deep learning when appropriate data modalities are combined. This has implications for regional flood prediction systems across Southeast Asia.
+}
+
+%--- ADDITIONAL INSIGHTS (Education 5.0 / Policy Context) ---
+\subsubsection{Additional Insights and Broader Implications}
+
+\textbf{Connection to Sustainability and National Development:}
+
+This research contributes to Malaysia's Sustainable Development Goals (SDG 11: Sustainable Cities and Communities, SDG 13: Climate Action) by providing technological capability for climate disaster mitigation. The system aligns with Malaysia's National Water Resources Policy (NWRP) emphasis on integrated flood management \cite{nwrp2022}.
+
+\textbf{Technological Readiness and Scalability:}
+
+The computational requirements (RTX 3090 GPU, 24GB VRAM) position this solution within reach of government agencies and research institutions. Cloud deployment via services like AWS or Azure could enable real-time nationwide coverage. The 16-day Landsat revisit cycle provides sufficient temporal resolution for seasonal flood risk assessment, though integration with Sentinel-2 (5-day revisit) could enhance near-real-time capabilities.
+
+\textbf{Comparison with Existing Operational Systems:}
+
+Current Malaysian flood warning systems primarily rely on river gauge sensors (Department of Irrigation and Drainage) which provide reactive rather than predictive capabilities. The proposed AI system offers complementary proactive prediction, potentially extending warning time from hours to days. However, integration with existing infrastructure requires standardized data pipelines and validation protocols.
+
+\textbf{Limitations and Boundary Conditions:}
+
+While 92.3\% accuracy is promising, the 7.7\% error rate translates to potential false alarms (8 false positives) or missed warnings (7 false negatives) across 427 test cases. In operational deployment, false positives incur costs (unnecessary evacuations, economic disruption) while false negatives risk lives. Risk-sensitive decision thresholds should be calibrated based on stakeholder priorities.
+
+The model's reliance on satellite imagery presents operational constraints:
+\begin{itemize}
+\item Cloud cover during monsoon seasons may obscure imagery
+\item 30m spatial resolution may miss small-scale urban flash floods
+\item 16-day temporal resolution limits rapid response to sudden weather changes
+\end{itemize}
+
+\subsection{Experiment 1.2: [Baseline Comparison - Detailed Analysis]}
+
+[Continue with same Observation → Inference → Insight structure]
+
+\subsection{Experiment 1.3: [Ablation Study]}
+
+[Same structure]
+
+%------------------------------------------------------------------------------
+% 5.2 RESULTS FOR OBJECTIVE 2
+%------------------------------------------------------------------------------
+\section{Results for Objective 2: [Restate Objective]}
+
+[Follow identical structure: Experiment → Observation → Inference → Insight]
+
+%------------------------------------------------------------------------------
+% 5.3 RESULTS FOR OBJECTIVE 3
+%------------------------------------------------------------------------------
+\section{Results for Objective 3: [Restate Objective]}
+
+[Follow identical structure]
+
+%------------------------------------------------------------------------------
+% 5.4 INTEGRATED ANALYSIS
+%------------------------------------------------------------------------------
+\section{Integrated Analysis Across Objectives}
+
+% GUIDANCE: Combine observations/inferences/insights from ALL experiments
+% to create BROADER insights
+%
+% This section synthesizes findings to answer:
+% - How do results from different objectives relate to each other?
+% - What patterns emerge across all experiments?
+% - What is the overall contribution of this work?
+
+\subsection{Cross-Objective Synthesis}
+
+\textbf{Synthesized Insight 1: [Overarching Finding]}
+
+[Combine insights from multiple experiments]
+
+Example: "Findings from Objective 1 (spatial-temporal integration) and Objective 2 (multi-scale feature extraction) converge to demonstrate that flood prediction accuracy is maximized when models incorporate information across multiple dimensions: spatial (location), temporal (time), and scalar (local vs. regional patterns). This multi-dimensional approach achieved 15.4\% improvement over uni-dimensional baselines..."
+
+\textbf{Synthesized Insight 2: [Pattern Recognition]}
+
+[Identify patterns across experiments]
+
+\textbf{Synthesized Insight 3: [Theoretical Contribution]}
+
+[What do your results collectively tell us about the theory?]
+
+\subsection{Validation of Research Hypotheses}
+
+[Explicitly state whether your initial hypotheses (from novelty claims) were supported]
+
+\subsection{Comparison with State-of-the-Art}
+\label{sec:sota}
+
+% GUIDANCE: This section positions your work within the existing literature
+% - Shows what's been done before
+% - Highlights what makes your work unique/better
+% - Demonstrates understanding of the field
+% - Validates your contribution claims from Chapter 1
+%
+% STRUCTURE:
+% 1. Introduce the comparison framework (what dimensions are compared)
+% 2. Present comparison table
+% 3. Discuss patterns/findings from the comparison
+% 4. Explicitly state your unique contributions
+
+To situate the present study within the existing evidence base, Table~\ref{tab:sota} provides a structured comparison of recent mental health prevalence studies among student populations in Malaysia and the wider region. The comparison is organised along seven dimensions that correspond to the principal research gaps identified in Section~\ref{sec:litreview}: sample size, educational stage, ethnic specificity, instrument, suicidal ideation assessment, gender analysis, and programme-level comparison.
+
+\begin{table}[h!]
+\centering
+\caption{State-of-the-art comparison of recent student mental health prevalence studies.}
+\label{tab:sota}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{p{2.6cm}cXcXccc}
+\toprule
+\textbf{Study} & \textbf{Country} & \textbf{Population} & \textbf{$N$} & \textbf{Instrument} & \textbf{SI} & \textbf{Gender} & \textbf{Prog.} \\
+\midrule
+Ibrahim et al. \cite{ibrahim2014} & MY & School adolescents & 190 & DASS-21 + BSS & \checkmark & -- & -- \\
+Kalok et al. \cite{kalok2020} & MY & Clinical UG & 772 & DASS-21 & -- & \checkmark & -- \\
+Woon et al. \cite{woon2021} & MY & University UG & 983 & DASS-21 & -- & \checkmark & -- \\
+Hassan et al. \cite{hassan2022} & MY & University UG & $<$1000 & DASS-21 & -- & \checkmark & -- \\
+Jamal et al. \cite{jamal2022} & MY & UG (ODL) & $<$1000 & DASS-21 & -- & \checkmark & -- \\
+Lee et al. \cite{lee2023} & MY & Medical students & 270 & DASS-21 & -- & \checkmark & -- \\
+Sulaiman et al. \cite{sulaiman2024} & MY & University UG & 316 & DASS-21 & -- & \checkmark & -- \\
+Arifin et al. \cite{arifin2024} & MY & Pre-university & 431 & DASS-21 & -- & \checkmark & -- \\
+Tay et al. \cite{tay2022} & SE Asia & General adults & 4,816 & DASS-21 & -- & \checkmark & -- \\
+Chang et al. \cite{chang2021} & CN & Medical students & 3,040 & DASS-21 & -- & \checkmark & -- \\
+Dong et al. \cite{dong2025} & CN & Secondary school & 2,716 & DASS-21 & -- & \checkmark & -- \\
+Liang et al. \cite{liang2022} & CN & University UG & 8,550 & PHQ-9 & \checkmark & \checkmark & -- \\
+Ning et al. \cite{ning2022} & US & University UG & 62,026 & PHQ-9 & \checkmark & \checkmark & -- \\
+Logoz et al. \cite{logoz2023} & DE & University UG & 4,894 & PHQ & \checkmark & \checkmark & -- \\
+\midrule
+\textbf{Present study} & \textbf{MY} & \textbf{Foundation} & \textbf{2,397} & \textbf{DASS-21} & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\multicolumn{8}{l}{\footnotesize MY = Malaysia; CN = China; DE = Germany; SE Asia = Southeast Asia; UG = undergraduate;} \\
+\multicolumn{8}{l}{\footnotesize SI = suicidal ideation assessed; Prog. = programme-level comparison; BSS = Beck Scale for Suicide Ideation.} \\
+\multicolumn{8}{l}{\footnotesize \checkmark\ = feature present; -- = feature absent or not reported.} \\
+\end{tabularx}
+\end{table}
+
+Several patterns emerge from this comparison. First, the present study is the only Malaysian DASS-21 study to simultaneously assess suicidal ideation, gender differences, and programme-level disparities. Ibrahim et al. \cite{ibrahim2014} combined DASS-21 with suicidal ideation assessment in a Malaysian sample, but the study was restricted to 190 school adolescents rather than tertiary students. The remaining Malaysian DASS-21 studies assessed depression, anxiety, and stress prevalence but did not include suicidal ideation screening \cite{woon2021, hassan2022, jamal2022, kalok2020, lee2023, sulaiman2024, arifin2024}.
+
+Second, the sample size of the present study ($N$ = 2,397) substantially exceeds all previous Malaysian tertiary DASS-21 studies, which range from 190 to approximately 983 participants. Prior to this study, no Malaysian tertiary-level DASS-21 investigation had achieved $N > 1{,}000$. While large-scale DASS-21 studies exist internationally---Dong et al. \cite{dong2025} ($N$ = 2,716) and Chang et al. \cite{chang2021} ($N$ = 3,040)---these were conducted outside Malaysia and did not target foundation students or Bumiputera populations. Large-scale suicidal ideation studies using the PHQ-9 have been conducted in China \cite{liang2022} ($N$ = 8,550), Germany \cite{logoz2023} ($N$ = 4,894), and the United States \cite{ning2022} ($N$ = 62,026), but these employed different instruments and cannot be directly compared with DASS-21-based findings.
+
+Third, no prior study has examined programme-level disparities in mental health outcomes among foundation students. The present study is the first to compare DASS-21 scores across five distinct academic streams, revealing substantial and consistent differences---with law students exhibiting the highest distress and engineering students the lowest---that have implications for discipline-specific mental health service planning.
+
+Fourth, the present study is the only investigation to explicitly target foundation-level Bumiputera students as the primary population of interest, rather than including ethnicity as a secondary covariate within broader undergraduate samples. This design provides the first ethnic-specific prevalence estimates for depression (7.5\%), anxiety (18.2\%), stress (4.6\%), and suicidal ideation (7.5\%) in a Malaysian foundation student population, with the statistical precision afforded by a sample exceeding 2,000 participants.
+
+Fifth, the sole Malaysian pre-university DASS-21 study---Arifin et al. \cite{arifin2024} ($N$ = 431)---examined associations with parenting styles but did not assess suicidal ideation, did not compare across programme streams, and was limited to a single pre-university college on the East Coast. The present study extends this work by providing multi-programme coverage at Malaysia's largest public university with a five-fold increase in sample size.
+
+In summary, the present study advances the state of the art by being the first to combine all of the following features in a single Malaysian investigation: (i) a DASS-21-based mental health assessment exceeding 2,000 participants, (ii) explicit targeting of foundation-level Bumiputera students, (iii) integrated suicidal ideation screening, (iv) gender-stratified analysis across all mental health domains, and (v) programme-level comparison across five academic streams. These combined features address the principal gaps identified in the existing literature and provide the most comprehensive mental health profile of Malaysian foundation students to date.
+
+%------------------------------------------------------------------------------
+% 5.5 CHAPTER SUMMARY
+%------------------------------------------------------------------------------
+\section{Chapter Summary}
+
+% GUIDANCE: Synthesize ALL key results in 2-3 paragraphs
+% Answer: "What are the key discoveries from my work?"
+% This is where you pull everything together
+
+This chapter presented comprehensive results addressing the three research objectives. The key discoveries are:
+
+\textbf{For Objective 1:} [1-2 sentences summarizing main finding]
+
+\textbf{For Objective 2:} [1-2 sentences summarizing main finding]
+
+\textbf{For Objective 3:} [1-2 sentences summarizing main finding]
+
+\textbf{Overall Contribution:} [The big picture - what have we learned?]
+
+The experiments collectively demonstrate that [overarching conclusion]. These findings advance the field by [contribution to knowledge] and provide practical pathways for [real-world application].
+
+%==============================================================================
+% CHAPTER 6: CONCLUSION
+%==============================================================================
+% PURPOSE: Tie everything together and point forward
+%==============================================================================
+
+\chapter{CONCLUSION}
+
+% GUIDANCE: This is NOT just a summary chapter
+% Structure:
+% 1. Restate the problem and what you did (briefly)
+% 2. Summarize HOW objectives were achieved (link to experiments)
+% 3. State theoretical contributions
+% 4. State practical implications
+% 5. Acknowledge limitations honestly
+% 6. Propose future research directions
+%
+% The conclusion should give closure while opening new questions
+
+\section{Introduction}
+
+This research addressed the problem of [restate problem domain] by [restate approach]. Through a systematic investigation structured around three objectives, this study has contributed to [restate contribution area].
+
+%------------------------------------------------------------------------------
+% 6.1 SUMMARY OF FINDINGS
+%------------------------------------------------------------------------------
+\section{Summary of Findings}
+
+% GUIDANCE: Link objectives to how they were achieved through experiments
+% Format: Objective X was achieved through Experiment Y, which showed Z
+
+\subsection{Achievement of Objective 1}
+
+\textbf{Objective:} [Restate Objective 1]
+
+\textbf{How Achieved:}
+
+This objective was accomplished through two experimental phases:
+
+\begin{itemize}
+\item \textbf{Experiment 1.1} developed and validated the hybrid CNN-LSTM architecture, demonstrating 92.3\% accuracy and proving that spatial-temporal integration improves flood prediction.
+
+\item \textbf{Experiment 1.2} established the superiority of the proposed approach over baseline methods through rigorous comparative analysis and statistical significance testing.
+\end{itemize}
+
+\textbf{Key Finding:} [One sentence capturing the essence of what was discovered]
+
+\subsection{Achievement of Objective 2}
+
+[Follow same structure]
+
+\subsection{Achievement of Objective 3}
+
+[Follow same structure]
+
+%------------------------------------------------------------------------------
+% 6.2 THEORETICAL CONTRIBUTIONS
+%------------------------------------------------------------------------------
+\section{Theoretical Contributions}
+
+% GUIDANCE: What does your research add to scientific knowledge?
+% - New understanding of phenomena
+% - Validation/contradiction of existing theories
+% - New methodological approaches
+% - Extension of theories to new contexts
+
+This research makes the following theoretical contributions:
+
+\textbf{Contribution 1: [Name]}
+
+[Explain how your work advances theoretical understanding]
+
+Example: "This research extends spatiotemporal learning theory by demonstrating that hybrid architectures preserving both spatial structure and temporal dependencies outperform sequential processing approaches. The 14.1\% performance gain over traditional ML methods validates the theoretical necessity of hierarchical feature learning for complex environmental prediction tasks..."
+
+\textbf{Contribution 2: [Name]}
+
+[State contribution]
+
+\textbf{Contribution 3: [Name]}
+
+[State contribution]
+
+%------------------------------------------------------------------------------
+% 6.3 PRACTICAL IMPLICATIONS
+%------------------------------------------------------------------------------
+\section{Practical Implications}
+
+% GUIDANCE: How can your findings be used in the real world?
+% - Industry applications
+% - Policy implications
+% - Technology transfer opportunities
+% - Societal benefits
+
+The findings of this research have several practical implications:
+
+\subsection{For Disaster Management Agencies}
+
+[Specific recommendations for practitioners]
+
+Example: "The Department of Irrigation and Drainage (DID) and National Disaster Management Agency (NADMA) can deploy the proposed system to supplement existing sensor networks. Implementation recommendations include:
+\begin{itemize}
+\item Integration with existing flood warning infrastructure via API
+\item Training decision-makers on interpreting AI predictions
+\item Establishing risk thresholds for triggering evacuation protocols
+\item Validating predictions against ground truth for continuous improvement
+\end{itemize}"
+
+\subsection{For Technology Developers}
+
+[How industry can use your work]
+
+\subsection{For Policy Makers}
+
+[Policy implications]
+
+Example: "This research demonstrates the feasibility of AI-driven climate disaster prediction for Malaysia, supporting policy initiatives under the 12th Malaysia Plan. Recommendations for policymakers include investment in satellite data infrastructure, development of AI ethics guidelines for automated disaster warnings, and integration of AI prediction systems into national disaster response frameworks..."
+
+\subsection{For Academic Institutions}
+
+[Educational implications - relevant to Education 5.0, OBE, EAC]
+
+Example: "The methodology developed aligns with Outcome-Based Education (OBE) principles mandated by the Malaysian Engineering Accreditation Council (EAC) by demonstrating practical application of theoretical AI concepts to real-world problems. The research exemplifies independent student learning and problem-solving skills emphasized in the Malaysian Qualifications Framework (MQF)..."
+
+%------------------------------------------------------------------------------
+% 6.4 LIMITATIONS OF THE STUDY
+%------------------------------------------------------------------------------
+\section{Limitations of the Study}
+
+% GUIDANCE: Be honest about limitations
+% - Shows intellectual honesty
+% - Helps future researchers
+% - Manages expectations
+% - Protects you during viva
+%
+% Categories to consider:
+% - Data limitations
+% - Methodological limitations
+% - Scope limitations
+% - Computational limitations
+% - Generalizability limitations
+
+This research has the following limitations:
+
+\begin{enumerate}
+\item \textbf{Geographical Scope:} Results are validated only for Peninsular Malaysia river basins. Generalization to other climatic regions (temperate, arid) requires additional validation with region-specific datasets.
+
+\item \textbf{Temporal Coverage:} Training data spans 2010-2024, capturing normal monsoon variability but not extreme once-per-century events. Model performance during unprecedented climate conditions remains uncertain.
+
+\item \textbf{Satellite Data Dependency:} The system relies on optical satellite imagery, which is affected by cloud cover during monsoons. Synthetic Aperture Radar (SAR) integration could mitigate this but was not implemented due to computational constraints.
+
+\item \textbf{Spatial Resolution:} 30m Landsat resolution may miss small-scale urban flash floods or localized rainfall events. Higher resolution imagery (e.g., 10m Sentinel-2) could improve accuracy but requires greater computational resources.
+
+\item \textbf{Real-Time Deployment:} The system was validated offline using historical data. Real-time operational deployment would require infrastructure for automated satellite data acquisition, preprocessing pipelines, and integration with existing warning systems - aspects not tested in this research.
+
+\item \textbf{Computational Resources:} Training required high-end GPU (RTX 3090, 24GB), limiting accessibility for resource-constrained institutions. Model compression techniques for deployment on edge devices were not explored.
+
+\item \textbf{Validation Against Ground Truth:} Flood occurrence labels were derived from historical reports, which may contain inaccuracies. Direct validation against surveyed flood extent maps would strengthen confidence in predictions.
+
+\item \textbf{Socioeconomic Factors:} The model focuses purely on environmental predictors (satellite imagery, rainfall). Human factors like dam operations, urban drainage infrastructure, and land use changes were not incorporated but may influence actual flood outcomes.
+\end{enumerate}
+
+%------------------------------------------------------------------------------
+% 6.5 RECOMMENDATIONS FOR FUTURE RESEARCH
+%------------------------------------------------------------------------------
+\section{Recommendations for Future Research}
+
+% GUIDANCE: This section answers:
+% "If another researcher wishes to continue your work, what recommendations
+% do you make to extend your research and discoveries?"
+%
+% Be specific and actionable
+% Link to your limitations
+% Suggest concrete next steps
+% Open new research questions
+
+Based on the findings and limitations of this study, the following directions for future research are recommended:
+
+\subsection{Future Work 1: Multi-Modal Data Integration}
+
+\textbf{Rationale:} The current model relies on optical satellite imagery, which is limited by cloud cover. 
+
+\textbf{Recommendation:} Future research should integrate Synthetic Aperture Radar (SAR) data from Sentinel-1, which can penetrate clouds, to provide all-weather monitoring capability. Investigation of attention mechanisms to weight optical and SAR inputs based on data quality would be valuable.
+
+\textbf{Expected Outcome:} Improved prediction reliability during monsoon periods when cloud cover is extensive.
+
+\textbf{Methodological Approach:} Implement multi-modal fusion networks that can process heterogeneous data types (optical, SAR, elevation models) simultaneously.
+
+\subsection{Future Work 2: Explainable AI for Decision Support}
+
+\textbf{Rationale:} Black-box nature of deep learning limits trust and adoption by disaster management practitioners.
+
+\textbf{Recommendation:} Develop explainable AI (XAI) techniques such as attention visualization, SHAP (SHapley Additive exPlanations), or GradCAM to identify which spatial regions and temporal patterns most influence flood predictions.
+
+\textbf{Expected Outcome:} Enhanced interpretability enabling decision-makers to understand and trust model predictions, facilitating operational deployment.
+
+\subsection{Future Work 3: Transfer Learning for Regional Adaptation}
+
+\textbf{Rationale:} Training deep learning models for every region globally is computationally prohibitive.
+
+\textbf{Recommendation:} Investigate transfer learning approaches where a model pre-trained on Malaysian data is fine-tuned for other Southeast Asian regions (Thailand, Indonesia, Philippines) with limited local data.
+
+\textbf{Expected Outcome:} Reduced data and computational requirements for deploying flood prediction systems in data-scarce regions.
+
+\subsection{Future Work 4: Uncertainty Quantification}
+
+\textbf{Rationale:} Current model provides point predictions without confidence intervals.
+
+\textbf{Recommendation:} Implement Bayesian deep learning or ensemble methods to quantify prediction uncertainty. Investigate probabilistic flood risk maps rather than binary flood/no-flood classifications.
+
+\textbf{Expected Outcome:} Risk-calibrated decision-making where uncertainty is explicitly communicated to stakeholders.
+
+\subsection{Future Work 5: Real-Time Operational System}
+
+\textbf{Rationale:} Offline validation demonstrated feasibility; operational deployment requires systems engineering.
+
+\textbf{Recommendation:} Develop end-to-end pipeline including:
+\begin{itemize}
+\item Automated satellite data acquisition and preprocessing
+\item Model serving infrastructure (cloud or edge deployment)
+\item Integration with existing warning systems (DID, NADMA)
+\item User interfaces for disaster management personnel
+\item Continuous validation and model updating mechanisms
+\end{itemize}
+
+\textbf{Expected Outcome:} Transition from research prototype to operational system serving Malaysian disaster management.
+
+\subsection{Future Work 6: Socioeconomic Impact Assessment}
+
+\textbf{Rationale:} Technical accuracy is necessary but not sufficient for societal benefit.
+
+\textbf{Recommendation:} Conduct socioeconomic analysis of AI flood prediction deployment:
+\begin{itemize}
+\item Cost-benefit analysis: infrastructure costs vs. prevented damages
+\item Community acceptance and behavioral response to AI warnings
+\item Equity considerations: ensuring vulnerable communities have access
+\item Integration with climate adaptation planning
+\end{itemize}
+
+\textbf{Expected Outcome:} Evidence-based policy recommendations for AI-driven disaster management systems.
+
+%------------------------------------------------------------------------------
+% 6.6 FINAL REMARKS
+%------------------------------------------------------------------------------
+\section{Conclusion}
+
+% GUIDANCE: End with impact
+% - Restate significance
+% - Broader vision
+% - Inspirational close (but not overly dramatic)
+
+This research has demonstrated that artificial intelligence, specifically hybrid deep learning architectures combining CNNs and LSTMs, can significantly advance flood prediction capabilities for Malaysia. By achieving 92.3\% accuracy through integration of satellite imagery and rainfall data, this work provides a technically viable pathway toward proactive disaster management.
+
+Beyond technical contributions, this research exemplifies how AI can address pressing societal challenges in the context of climate change and increasing disaster risks. As Malaysia continues its digital transformation journey under the MyDigital initiative and Industry 4.0 framework, integration of AI into critical infrastructure represents both technological advancement and strategic national investment in resilience.
+
+The methodologies and insights developed here extend beyond flood prediction, offering transferable approaches for other spatiotemporal prediction tasks in environmental monitoring, agricultural forecasting, and urban planning. As climate change intensifies the frequency and severity of extreme weather events, the need for intelligent, data-driven early warning systems becomes increasingly urgent.
+
+This research is a step toward that future—one where technology serves humanity by providing timely, accurate predictions that save lives and reduce economic losses. The path forward requires continued collaboration between researchers, technologists, policymakers, and communities to translate scientific advances into operational systems that genuinely benefit society.
+
+%==============================================================================
+% REFERENCES
+%==============================================================================
+
+\chapter*{REFERENCES}
+\addcontentsline{toc}{chapter}{REFERENCES}
+
+% GUIDANCE: Use APA 7th edition format
+% All sources cited in text must appear here
+% Use reference management software (Zotero, Mendeley, EndNote)
+
+\begin{thebibliography}{99}
+
+\bibitem{author2024}
+Author, A. A., \& Author, B. B. (2024). 
+Title of article in sentence case. 
+\textit{Journal Name}, 25(3), 123-145. 
+https://doi.org/10.xxxx/xxxxx
+
+\bibitem{book2023}
+Author, C. C., \& Author, D. D. (2023). 
+\textit{Title of book in sentence case} (2nd ed.). 
+Publisher Name.
+
+\bibitem{conference2024}
+Author, E. E. (2024, May 10-12). 
+Title of conference paper. 
+In \textit{Proceedings of the Conference Name} (pp. 234-241). 
+Publisher Name. 
+https://doi.org/10.xxxx/xxxxx
+
+\bibitem{dataset2023}
+Organization. (2023). 
+\textit{Dataset name} [Data set]. 
+Repository Name. 
+https://doi.org/10.xxxx/xxxxx
+
+% Add all references following APA 7th edition
+
+\end{thebibliography}
+
+%==============================================================================
+% APPENDICES
+%==============================================================================
+
+\appendix
+
+\chapter{SUPPLEMENTARY DATA}
+
+\section{Additional Experimental Results}
+
+[Include supplementary tables, figures that support main text but are too detailed for main chapters]
+
+\chapter{SOURCE CODE}
+
+\section{Model Architecture Implementation}
+
+[Include key code snippets - full code should be in repository]
+
+\begin{lstlisting}[language=Python, caption={Hybrid CNN-LSTM Model Implementation}]
+import tensorflow as tf
+from tensorflow.keras import layers, models
+
+def build_cnn_lstm_model(image_shape, sequence_length):
+    # CNN branch for spatial features
+    cnn_input = layers.Input(shape=image_shape)
+    x = layers.Conv2D(64, (3,3), activation='relu')(cnn_input)
+    x = layers.MaxPooling2D((2,2))(x)
+    x = layers.Conv2D(128, (3,3), activation='relu')(x)
+    x = layers.MaxPooling2D((2,2))(x)
+    x = layers.Flatten()(x)
+    cnn_output = layers.Dense(256, activation='relu')(x)
+    
+    # LSTM branch for temporal features  
+    lstm_input = layers.Input(shape=(sequence_length, 128))
+    y = layers.LSTM(128, return_sequences=True)(lstm_input)
+    y = layers.Dropout(0.2)(y)
+    y = layers.LSTM(64)(y)
+    lstm_output = layers.Dropout(0.2)(y)
+    
+    # Fusion and classification
+    merged = layers.concatenate([cnn_output, lstm_output])
+    z = layers.Dense(64, activation='relu')(merged)
+    output = layers.Dense(1, activation='sigmoid')(z)
+    
+    model = models.Model(
+        inputs=[cnn_input, lstm_input], 
+        outputs=output
+    )
+    
+    return model
+\end{lstlisting}
+
+\chapter{DATASETS AND PREPROCESSING}
+
+\section{Satellite Imagery Processing Pipeline}
+
+[Detailed preprocessing steps, code]
+
+\section{Data Augmentation Techniques}
+
+[Specifics of any data augmentation applied]
+
+%==============================================================================
+% END OF DOCUMENT
+%==============================================================================
+
+\end{document}
